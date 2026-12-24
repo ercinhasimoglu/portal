@@ -1891,6 +1891,209 @@
         box-shadow: 0 0 0 3px rgba(207, 163, 73, 0.22);
       }
 
+      /* İlk Giriş Ekranı: Öğrenci Girişi & Öğretmen Girişi */
+      body.auth-locked {
+        overflow-y: auto;
+      }
+
+      body.auth-locked .topbar,
+      body.auth-locked .portal-shell,
+      body.auth-locked .site-footer {
+        display: none;
+      }
+
+      .auth-gate {
+        min-height: 100vh;
+        position: relative;
+        z-index: 80;
+        display: flex;
+        flex-direction: column;
+        background:
+          radial-gradient(ellipse 90% 55% at 50% 0%, rgba(207, 163, 73, 0.14), transparent 60%),
+          radial-gradient(ellipse 70% 45% at 15% 100%, rgba(200, 16, 46, 0.1), transparent 58%),
+          linear-gradient(165deg, #0b1626 0%, #102037 52%, #0d1a2c 100%);
+        color: #f8f6f1;
+      }
+
+      .auth-gate.hidden {
+        display: none !important;
+      }
+
+      .gate-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 28px;
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .gate-brand-tag {
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(243, 223, 158, 0.78);
+        font-weight: 600;
+      }
+
+      .gate-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 24px 48px;
+        max-width: 980px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .gate-hero {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+
+      .gate-hero .flag-stage {
+        margin-bottom: 14px;
+      }
+
+      .gate-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(28px, 4vw, 40px);
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: #faf7f0;
+      }
+
+      .gate-subtitle {
+        margin: 0;
+        color: rgba(238, 232, 217, 0.78);
+        font-size: 14.5px;
+      }
+
+      .gate-setup-bar {
+        width: 100%;
+        max-width: 880px;
+        margin: 0 0 20px;
+        padding: 12px 16px;
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(207, 163, 73, 0.55);
+        background: rgba(207, 163, 73, 0.12);
+        color: #f9ebc6;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .auth-gate-grid {
+        width: 100%;
+        max-width: 880px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        align-items: stretch;
+      }
+
+      .gate-card {
+        background: #fcfbf7;
+        color: var(--ink);
+        border: 1px solid rgba(207, 163, 73, 0.28);
+        border-radius: var(--radius-lg);
+        padding: 26px 26px 24px;
+        box-shadow: 0 22px 54px rgba(4, 9, 18, 0.36);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .gate-card-student {
+        border-top: 4px solid #163056;
+      }
+
+      .gate-card-teacher {
+        border-top: 4px solid var(--gold);
+      }
+
+      .gate-card-head {
+        margin-bottom: 16px;
+      }
+
+      .gate-card-role {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        margin-bottom: 6px;
+      }
+
+      .gate-card-student .gate-card-role {
+        color: #1c3d6e;
+      }
+
+      .gate-card-teacher .gate-card-role {
+        color: #8c6614;
+      }
+
+      .gate-card-title {
+        margin: 0 0 4px;
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .gate-card-desc {
+        margin: 0;
+        font-size: 13px;
+        color: var(--ink-muted);
+        line-height: 1.45;
+      }
+
+      .gate-card .form-stack {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .gate-submit-wrap {
+        margin-top: auto;
+        padding-top: 10px;
+      }
+
+      .gate-submit-btn {
+        width: 100%;
+        height: 42px;
+        font-size: 14px;
+      }
+
+      .gate-footer {
+        text-align: center;
+        padding: 14px 20px 22px;
+        font-size: 12px;
+        color: rgba(235, 229, 214, 0.56);
+      }
+
+      @media (max-width: 820px) {
+        .auth-gate-grid {
+          grid-template-columns: minmax(0, 1fr);
+          max-width: 460px;
+        }
+        .gate-topbar {
+          padding: 14px 16px;
+        }
+        .gate-body {
+          padding: 8px 16px 36px;
+        }
+        .gate-card {
+          padding: 22px 20px;
+        }
+      }
+
       @media (max-width: 640px) {
         .grade-row {
           grid-template-columns: minmax(0, 1fr);
@@ -1909,7 +2112,121 @@
       }
     </style>
   </head>
-  <body>
+  <body class="auth-locked">
+    <!-- İlk Giriş Ekranı: Öğrenci Girişi & Öğretmen Girişi -->
+    <section class="auth-gate" id="authGate" aria-label="Portal Giriş Ekranı">
+      <div class="gate-topbar">
+        <button type="button" class="btn btn-sql-top btn-sm" id="gateSqlBtn" title="Supabase SQL kurulum kodunu aç ve kopyala">SQL Kodu</button>
+        <span class="gate-brand-tag">Erçin Haşimoğlu Sınıf Portalı</span>
+      </div>
+
+      <div class="gate-body">
+        <div class="gate-hero">
+          <div class="flag-stage">
+            <div class="flag-assembly" aria-label="Dalgalanan Türk Bayrağı">
+              <div class="flag-pole" aria-hidden="true">
+                <div class="flag-finial"></div>
+                <div class="flag-base"></div>
+              </div>
+              <div class="turkish-flag-wrap">
+                <svg class="turkish-flag-svg" viewBox="0 0 1200 800" role="img" aria-label="Türk Bayrağı">
+                  <rect width="1200" height="800" fill="#E30A17"></rect>
+                  <circle cx="425" cy="400" r="200" fill="#FFFFFF"></circle>
+                  <circle cx="475" cy="400" r="160" fill="#E30A17"></circle>
+                  <polygon fill="#FFFFFF" points="583.33,400 764.23,458.78 652.43,304.89 652.43,495.11 764.23,341.22"></polygon>
+                </svg>
+                <div class="flag-ripple" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+          <h1 class="gate-title">Erçin Haşimoğlu Sınıf Portalı</h1>
+          <div class="masthead-rule" aria-hidden="true"><span class="masthead-diamond"></span></div>
+          <p class="gate-subtitle">Devam etmek için öğrenci veya öğretmen girişinizi seçin.</p>
+        </div>
+
+        <div class="gate-setup-bar hidden" id="gateSetupNotice">
+          <span>Supabase tabloları henüz kurulmamış. Sol üstteki <strong>SQL Kodu</strong> butonundan kodu alıp Supabase SQL Editor içinde çalıştırın.</span>
+          <button type="button" class="btn btn-sql-top btn-sm" id="gateSetupOpenSqlBtn">SQL Kodunu Aç</button>
+        </div>
+
+        <div class="auth-gate-grid">
+          <!-- Öğrenci Girişi & Kayıt Kartı -->
+          <div class="gate-card gate-card-student">
+            <div class="gate-card-head">
+              <span class="gate-card-role">Öğrenci Portalı</span>
+              <h2 class="gate-card-title">Öğrenci Girişi</h2>
+              <p class="gate-card-desc">Dersleri görüntüleyin, ödevlerinizi gönderin ve mesajlaşın.</p>
+            </div>
+
+            <div class="auth-tabs" role="tablist" aria-label="Öğrenci işlemleri">
+              <button type="button" class="auth-tab active" id="gateStudentTabLogin" role="tab" aria-selected="true">Giriş Yap</button>
+              <button type="button" class="auth-tab" id="gateStudentTabReg" role="tab" aria-selected="false">Kayıt Ol</button>
+            </div>
+
+            <p class="success-text hidden" id="gateStudentSuccess"></p>
+
+            <form id="gateStudentLoginForm" class="form-stack" autocomplete="off">
+              <div class="field">
+                <label for="gateStudentUser">Kullanıcı Adı</label>
+                <input type="text" id="gateStudentUser" class="input" placeholder="Öğrenci kullanıcı adı" required />
+              </div>
+              <div class="field">
+                <label for="gateStudentPass">Parola</label>
+                <input type="password" id="gateStudentPass" class="input" placeholder="Parola" required />
+              </div>
+              <p class="error-text hidden" id="gateStudentError"></p>
+              <div class="gate-submit-wrap">
+                <button type="submit" class="btn btn-dark gate-submit-btn" id="gateStudentSubmitBtn">Öğrenci Girişi Yap</button>
+              </div>
+            </form>
+
+            <form id="gateStudentRegForm" class="form-stack hidden" autocomplete="off">
+              <p class="inline-note" style="margin: 0 0 6px;">Sadece kullanıcı adı ve parola belirleyin. Kayıt sonrası giriş ekranına yönlendirilirsiniz.</p>
+              <div class="field">
+                <label for="gateRegUser">Kullanıcı Adı</label>
+                <input type="text" id="gateRegUser" class="input" placeholder="Örn: ali.yilmaz (3-32 karakter)" minlength="3" maxlength="32" required />
+              </div>
+              <div class="field">
+                <label for="gateRegPass">Parola</label>
+                <input type="password" id="gateRegPass" class="input" placeholder="En az 4 karakter" minlength="4" maxlength="128" required />
+              </div>
+              <p class="error-text hidden" id="gateRegError"></p>
+              <div class="gate-submit-wrap">
+                <button type="submit" class="btn btn-primary gate-submit-btn" id="gateRegSubmitBtn">Öğrenci Kayıt Ol</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Öğretmen Girişi Kartı -->
+          <div class="gate-card gate-card-teacher">
+            <div class="gate-card-head">
+              <span class="gate-card-role">Yönetici Erişimi</span>
+              <h2 class="gate-card-title">Öğretmen Girişi</h2>
+              <p class="gate-card-desc">Ödev gönderimi, notlandırma, öğrenci takibi, mesajlar ve tüm portal ayarları.</p>
+            </div>
+
+            <form id="gateTeacherLoginForm" class="form-stack" autocomplete="off">
+              <div class="field">
+                <label for="gateTeacherUser">Kullanıcı Adı</label>
+                <input type="text" id="gateTeacherUser" class="input" placeholder="Öğretmen kullanıcı adı" required />
+              </div>
+              <div class="field">
+                <label for="gateTeacherPass">Parola</label>
+                <input type="password" id="gateTeacherPass" class="input" placeholder="Parola" required />
+              </div>
+              <p class="error-text hidden" id="gateTeacherError"></p>
+              <p class="inline-note" style="margin: 6px 0 0;">Yönetici hesabı tüm içerikleri düzenleyebilir, öğrenci hareketlerini ve mesajları takip edebilir.</p>
+              <div class="gate-submit-wrap">
+                <button type="submit" class="btn btn-primary gate-submit-btn" id="gateTeacherSubmitBtn">Öğretmen Girişi Yap</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="gate-footer">Erçin Haşimoğlu Sınıf Portalı · Güvenli Öğrenci &amp; Öğretmen Giriş Sistemi</div>
+    </section>
+
     <header class="topbar">
       <div class="topbar-inner">
         <div class="topbar-left">
@@ -3647,6 +3964,7 @@ NOTIFY pgrst, 'reload schema';
         function loadPublicData() {
           return supabaseRpc('portal_get_public_data', {}).then(function (res) {
             state.dbReady = true;
+            state.dbChecked = true;
             var mapped = mapTrackerRecords(res.trackerRecords);
             state.data = {
               settings: res.settings || { maskSurnames: true, currentWeek: 1 },
@@ -3660,6 +3978,7 @@ NOTIFY pgrst, 'reload schema';
               picker: Object.assign({ students: [], pickedIds: [], handIds: [], noRepeat: true, onlyHands: false, lastPickedId: '', history: [] }, res.picker || {})
             };
           }).catch(function (err) {
+            state.dbChecked = true;
             if (err && (err.code === 'PGRST202' || err.status === 404)) {
               state.dbReady = false;
             }
@@ -3780,6 +4099,13 @@ NOTIFY pgrst, 'reload schema';
            Üst Menü & Rol Güncelleme
            ========================================================= */
         function updateChrome() {
+          var loggedIn = !!(state.user && state.token);
+          document.body.classList.toggle('auth-locked', !loggedIn);
+          var gate = document.getElementById('authGate');
+          if (gate) gate.classList.toggle('hidden', loggedIn);
+          var gateSetup = document.getElementById('gateSetupNotice');
+          if (gateSetup) gateSetup.classList.toggle('hidden', !(state.dbChecked && !state.dbReady));
+
           var navBtns = document.querySelectorAll('[data-nav]');
           for (var i = 0; i < navBtns.length; i++) {
             navBtns[i].classList.toggle('active', navBtns[i].getAttribute('data-nav') === state.activeTab);
@@ -5108,6 +5434,120 @@ NOTIFY pgrst, 'reload schema';
               .finally(function () { btn.disabled = false; });
           });
 
+          function switchGateStudentTab(mode) {
+            var isLogin = mode !== 'register';
+            document.getElementById('gateStudentTabLogin').classList.toggle('active', isLogin);
+            document.getElementById('gateStudentTabLogin').setAttribute('aria-selected', isLogin ? 'true' : 'false');
+            document.getElementById('gateStudentTabReg').classList.toggle('active', !isLogin);
+            document.getElementById('gateStudentTabReg').setAttribute('aria-selected', !isLogin ? 'true' : 'false');
+            document.getElementById('gateStudentLoginForm').classList.toggle('hidden', !isLogin);
+            document.getElementById('gateStudentRegForm').classList.toggle('hidden', isLogin);
+            document.getElementById('gateStudentError').classList.add('hidden');
+            document.getElementById('gateRegError').classList.add('hidden');
+            if (!isLogin) document.getElementById('gateStudentSuccess').classList.add('hidden');
+          }
+
+          function handleRoleLogin(expectedRole, u, p, errEl, btn, passInput) {
+            errEl.classList.add('hidden');
+            btn.disabled = true;
+            supabaseRpc('portal_login', { p_username: u, p_password: p })
+              .then(function (res) {
+                state.dbReady = true;
+                state.dbChecked = true;
+                if (!res || !res.user || res.user.role !== expectedRole) {
+                  if (res && res.token) supabaseRpc('portal_logout', { p_token: res.token }).catch(function () {});
+                  var roleMsg = expectedRole === 'admin'
+                    ? 'Bu alan yalnızca öğretmen hesabı içindir. Lütfen Öğrenci Girişi bölümünü kullanın.'
+                    : 'Yönetici hesabı için sağdaki Öğretmen Girişi bölümünü kullanın.';
+                  throw new Error(roleMsg);
+                }
+                state.token = res.token;
+                state.user = res.user;
+                state.lastPingTs = Date.now();
+                state.activeTab = 'overview';
+                if (passInput) passInput.value = '';
+                return Promise.all([loadPublicData(), loadPrivateData()]);
+              })
+              .then(function () {
+                renderAll();
+                showToast('Hoş geldiniz, ' + state.user.username + '.');
+              })
+              .catch(function (e) {
+                if (e && (e.code === 'PGRST202' || e.status === 404)) {
+                  state.dbReady = false;
+                  state.dbChecked = true;
+                  document.getElementById('gateSetupNotice').classList.remove('hidden');
+                  errEl.textContent = 'Önce sol üstteki SQL Kodu butonundan kodu alıp Supabase SQL Editor içinde çalıştırın.';
+                } else {
+                  errEl.textContent = (e && e.message) || 'Giriş yapılamadı.';
+                }
+                errEl.classList.remove('hidden');
+              })
+              .finally(function () { btn.disabled = false; });
+          }
+
+          document.getElementById('gateStudentTabLogin').addEventListener('click', function () { switchGateStudentTab('login'); });
+          document.getElementById('gateStudentTabReg').addEventListener('click', function () { switchGateStudentTab('register'); });
+
+          document.getElementById('gateStudentLoginForm').addEventListener('submit', function (ev) {
+            ev.preventDefault();
+            handleRoleLogin(
+              'student',
+              document.getElementById('gateStudentUser').value.trim(),
+              document.getElementById('gateStudentPass').value,
+              document.getElementById('gateStudentError'),
+              document.getElementById('gateStudentSubmitBtn'),
+              document.getElementById('gateStudentPass')
+            );
+          });
+
+          document.getElementById('gateTeacherLoginForm').addEventListener('submit', function (ev) {
+            ev.preventDefault();
+            handleRoleLogin(
+              'admin',
+              document.getElementById('gateTeacherUser').value.trim(),
+              document.getElementById('gateTeacherPass').value,
+              document.getElementById('gateTeacherError'),
+              document.getElementById('gateTeacherSubmitBtn'),
+              document.getElementById('gateTeacherPass')
+            );
+          });
+
+          document.getElementById('gateStudentRegForm').addEventListener('submit', function (ev) {
+            ev.preventDefault();
+            var u = document.getElementById('gateRegUser').value.trim();
+            var p = document.getElementById('gateRegPass').value;
+            var errEl = document.getElementById('gateRegError');
+            var btn = document.getElementById('gateRegSubmitBtn');
+            errEl.classList.add('hidden');
+            btn.disabled = true;
+            supabaseRpc('portal_register_student', { p_username: u, p_password: p })
+              .then(function (res) {
+                state.dbReady = true;
+                state.dbChecked = true;
+                document.getElementById('gateRegPass').value = '';
+                switchGateStudentTab('login');
+                document.getElementById('gateStudentUser').value = (res && res.username) || u;
+                document.getElementById('gateStudentPass').value = '';
+                var succ = document.getElementById('gateStudentSuccess');
+                succ.textContent = 'Kayıt başarılı (' + ((res && res.username) || u) + '). Şimdi giriş yapabilirsiniz.';
+                succ.classList.remove('hidden');
+                document.getElementById('gateStudentPass').focus();
+              })
+              .catch(function (e) {
+                if (e && (e.code === 'PGRST202' || e.status === 404)) {
+                  state.dbReady = false;
+                  state.dbChecked = true;
+                  document.getElementById('gateSetupNotice').classList.remove('hidden');
+                  errEl.textContent = 'Önce sol üstteki SQL Kodu butonundan kodu alıp Supabase SQL Editor içinde çalıştırın.';
+                } else {
+                  errEl.textContent = (e && e.message) || 'Kayıt yapılamadı.';
+                }
+                errEl.classList.remove('hidden');
+              })
+              .finally(function () { btn.disabled = false; });
+          });
+
           document.getElementById('closeConfirmBtn').addEventListener('click', closeConfirm);
           document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirm);
           document.getElementById('confirmModal').addEventListener('click', function (ev) { if (ev.target === this) closeConfirm(); });
@@ -5130,6 +5570,9 @@ NOTIFY pgrst, 'reload schema';
             document.getElementById('sqlModal').classList.remove('hidden');
             if (box) box.scrollTop = 0;
           }
+
+          document.getElementById('gateSqlBtn').addEventListener('click', openSqlModal);
+          document.getElementById('gateSetupOpenSqlBtn').addEventListener('click', openSqlModal);
 
           function closeSqlModal() {
             document.getElementById('sqlModal').classList.add('hidden');
